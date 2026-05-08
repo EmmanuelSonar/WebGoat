@@ -9,7 +9,6 @@ define(['jquery',
             url: 'service/lessonmenu.mvc',
 
             initialize: function () {
-                var self = this;
                 this.fetch();
                 setInterval(function () {
                     this.fetch()

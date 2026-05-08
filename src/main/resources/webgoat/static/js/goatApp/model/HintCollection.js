@@ -23,7 +23,7 @@ define(['jquery',
 			},
 
 			checkNullModel:function() {
-				if (this.models[0].indexOf('There are no hints defined.') > -1) {
+				if (this.models[0].includes('There are no hints defined.')) {
 					this.reset([]);
 				}
 			},
