@@ -17,8 +17,8 @@ define(['jquery',
 		},
 		render: function() {
 			var viewItems = [];
-			for (var i=0;i<this.items.length;i++) {
-				var listItem = $('<li>',{text:this.items[i].name});
+			for (var item of this.items) {
+				var listItem = $('<li>',{text:item.name});
 				//viewItems
 				viewItems.push(listItem);
 			}
