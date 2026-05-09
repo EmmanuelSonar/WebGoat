@@ -48,7 +48,7 @@ define(['jquery',
                 this.$el.find('.attack-feedback').hide();
                 this.$el.find('.attack-output').hide();
                 this.makeFormsAjax();
-                $(window).scrollTop(0); //work-around til we get the scroll down sorted out
+                $(globalThis).scrollTop(0); //work-around til we get the scroll down sorted out
                 var startPageNum = this.model.get('pageNum');
                 this.initPagination(startPageNum);
             },
@@ -56,7 +56,7 @@ define(['jquery',
             initPagination: function (startPageNum) {
                 //get basic pagination info
                 this.$contentPages = this.$el.find('.lesson-page-wrapper');
-                var currentPage = (!isNaN(startPageNum) && startPageNum && startPageNum < this.$contentPages) ? startPageNum : 0;
+                var currentPage = (!Number.isNaN(startPageNum) && startPageNum && startPageNum < this.$contentPages) ? startPageNum : 0;
                 //init views & pagination
                 this.showCurContentPage(currentPage);
                 this.paginationControlView = new PaginationControlView(this.$contentPages, this.model.get('lessonUrl'), startPageNum);
@@ -88,7 +88,6 @@ define(['jquery',
                 var self = this;
                 // TODO custom Data prep for submission
                 var prepareDataFunctionName = $(curForm).attr('prepareData');
-                var callbackFunctionName = $(curForm).attr('callback');
                 var submitData = (typeof webgoat.customjs[prepareDataFunctionName] === 'function') ? webgoat.customjs[prepareDataFunctionName]() : $(curForm).serialize();
                 var additionalHeadersFunctionName = $(curForm).attr('additionalHeaders');
                 var additionalHeaders = (typeof webgoat.customjs[additionalHeadersFunctionName] === 'function') ? webgoat.customjs[additionalHeadersFunctionName]() : function () {
@@ -96,8 +95,6 @@ define(['jquery',
                 var successCallBackFunctionName = $(curForm).attr('successCallback');
                 var failureCallbackFunctionName = $(curForm).attr('failureCallback');
                 var informationalCallbackFunctionName = $(curForm).attr('informationalCallback');
-                var callbackFunction = (typeof webgoat.customjs[callbackFunctionName] === 'function') ? webgoat.customjs[callbackFunctionName] : function () {
-                };
                 this.curForm = curForm;
                 this.$curFeedback = $(curForm).closest('.attack-container').find('.attack-feedback');
                 this.$curOutput = $(curForm).closest('.attack-container').find('.attack-output');
@@ -158,9 +155,9 @@ define(['jquery',
 
             onErrorResponse: function (data, b, c) {
                 console.error(data);
-        	if (data.status == 403) {
-        		this.renderFeedback(data.responseText);
-        	}
+            if (data.status == 403) {
+                this.renderFeedback(data.responseText);
+            }
                 console.error(b);
                 console.error(c);
                 return false;
@@ -170,7 +167,7 @@ define(['jquery',
                 // slashes are leftover escapes from JSON serialization by server
                 // for every two char sequence starting with backslash,
                 // replace them in the text with second char only
-                return str.replace(/\\(.)/g, "$1");
+                return str.replaceAll(/\\(.)/g, "$1");
             },
 
             renderFeedback: function (feedback) {
@@ -195,8 +192,8 @@ define(['jquery',
                 var contentPage = this.$contentPages[pageNumber];
                 var endpoints = []; //going to assume uniqueness since these are assignments
                 var pageForms = $(contentPage).find('form.attack-form');
-                for (var i = 0; i < pageForms.length; i++) {
-                    endpoints.push(pageForms[i].action);
+                for (const pageForm of pageForms) {
+                    endpoints.push(pageForm.action);
                 }
                 return endpoints;
             },
