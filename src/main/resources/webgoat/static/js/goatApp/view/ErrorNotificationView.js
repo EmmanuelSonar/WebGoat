@@ -18,9 +18,9 @@ define(['jquery',
                     this.$el.show(350);
                 }
                 if (this.currentTimeout != null) {
-                    window.clearTimeout(this.currentTimeout);
+                    globalThis.clearTimeout(this.currentTimeout);
                 }
-                this.currentTimeout = window.setTimeout(function() {
+                this.currentTimeout = globalThis.setTimeout(function() {
                     self.hideNotification();
                     self.currentTimeout = null;
                 }, 3000);
