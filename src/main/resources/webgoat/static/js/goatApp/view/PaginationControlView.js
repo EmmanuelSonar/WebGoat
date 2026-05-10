@@ -79,20 +79,20 @@ define(['jquery',
                         //var pageAssignments = {content:'attack',attacks:[]}
                         pageClass = 'attack-link'
                         var solvedClass = 'solved-true'
-                        for (var i=0; i< $assignmentForms.length; i++) {
+                        for (var form of $assignmentForms) {
                             //normalize path
-                            var action = $assignmentForms.attr('action');
+                            var action = $(form).attr('action');
                             if (action.endsWith("/WebGoat/WebWolf/mail/")) {
-                            	//fix for now. the find does not seem to work properly and gets confused with two /mail
-                            	action = "/WebGoat/WebWolf/mail/send";                            	
+                                //fix for now. the find does not seem to work properly and gets confused with two /mail
+                                action = "/WebGoat/WebWolf/mail/send";                              
                             } 
                             if (action.indexOf("?")>-1) {     
-                            	//used to also mark forms like JWT assignment 8 complete
-                            	action = action.substring(0,action.indexOf("?"));
+                                //used to also mark forms like JWT assignment 8 complete
+                                action = action.substring(0,action.indexOf("?"));
                             }
                             if (action && isAttackSolved(action)) {
                             } else {
-                            	solvedClass = 'solved-false';
+                                solvedClass = 'solved-false';
                             }                           
                         }
                         pages.push({solvedClass:solvedClass,content:'assignment',curPageClass:curPageClass,pageClass:pageClass});
